@@ -1,0 +1,43 @@
+# Configuración del pipeline de metrocuadrado.com
+# Las rutas relativas se resuelven desde la carpeta del proyecto (la que contiene config/).
+
+searches:
+  # Cada combinación ciudad × tipo × negocio se rastrea por separado.
+  - city: bogota            # slug de la ciudad tal como aparece en la URL del sitio
+    region: CUNDINAMARCA    # departamento en mayúsculas (lo exige la API)
+    property_types: [apartamento, casa]
+    business_types: [venta, arriendo]
+  # Ejemplo para sumar otra ciudad:
+  # - city: medellin
+  #   region: ANTIOQUIA
+  #   property_types: [apartamento]
+  #   business_types: [venta, arriendo]
+
+http:
+  base_url: https://www.metrocuadrado.com
+  requests_per_second: 1.0   # sé amable con el sitio: 1 req/s es suficiente
+  jitter_seconds: 0.5        # espera aleatoria extra entre peticiones
+  timeout_seconds: 30
+  max_retries: 5
+  max_consecutive_403: 5     # tras N bloqueos seguidos el pipeline se detiene
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+crawl:
+  page_size: 50
+  max_window: 10000          # la API no deja paginar más allá de 10.000 resultados por consulta
+  partition_threshold: 9500  # si una consulta supera esto, se parte por rango de precio
+  sort_field: mfechapublicacion
+  sort_order: asc
+  price_max:                 # techo del rango de precio usado al particionar (COP)
+    venta: 99999999999     # la API no acepta valores de 12 dígitos
+    arriendo: 2000000000
+
+detail:
+  max_age_days: 30           # re-descargar el detalle si tiene más de N días
+  max_per_run: 1500          # tope de detalles por corrida (~25 min a 1 req/s)
+  keep_html: false           # guardar también el HTML completo (ocupa ~10x más)
+
+paths:
+  data_dir: data
+  export_dir: exports
+  db_file: data/m2.duckdb

@@ -1,0 +1,1103 @@
+{
+ "totalHits": 29080,
+ "regionFallback": null,
+ "totalEntries": 10000,
+ "geoSearch": false,
+ "geoReferenced": null,
+ "results": [
+  {
+   "title": "Apartamento en Venta, VILLA DE ARANJUEZ, Bogotá D.C.",
+   "link": "/proyecto/serraclara/20028-C0003-03",
+   "imageLink": "https://multimedia.metrocuadrado.com/20028-C0003-03/20028-C0003-03_1_V1_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 20028-C0003-03 que encontré en Metrocuadrado. Apartamento en Venta, VILLA DE ARANJUEZ, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": "Proyecto de vivienda",
+   "areaPrivada": 66.7,
+   "midinmueble": "20028-C0003-03",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "Venta",
+   "mvalorventa": 784700000,
+   "mvalorarriendo": null,
+   "marea": 77,
+   "mareac": 77,
+   "areaprivada": 66.7,
+   "mnrocuartos": "3",
+   "mnrobanos": "2",
+   "mnrogarajes": "1",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": null,
+   "mbarrio": "VILLA DE ARANJUEZ",
+   "mnombrecomunbarrio": "VILLA DE ARANJUEZ",
+   "data": {
+    "mprimerafotoinmueble": "20028-C0003-03_1_V1",
+    "murldetalle": "/proyecto/serraclara/20028-C0003-03"
+   },
+   "mnombreproyecto": "Serraclara ",
+   "midempresa": "10612",
+   "ubicacionaproximada": null,
+   "mestadoinmueble": "Nuevo",
+   "mgrupoid": "01",
+   "morden": null,
+   "moferente": "Builder",
+   "signwall": null,
+   "haswhatsappbot": null,
+   "mgaleriainmueble": [
+    "20028-C0003-03_1_V1",
+    "20028-C0003-03_2_V1",
+    "20028-C0003-03_3_V1"
+   ],
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": "NOVIS",
+   "feria": null,
+   "mnumero_contactos": 0,
+   "CPL": 0,
+   "comment": "Serraclara se ubica en un punto estratégico del norte de Bogotá, rodeado de zonas residenciales, comercio, colegios, universidades, parques y vías principales. Conformado por 640 apartamentos distribuidos en 4 torres modernas, y 7 locales comerciales.\n Una ubicación pensada para vivir con tranquilidad, proyección y fácil de acceso. En Serraclara tu ciudad está a tu alcance.\n\n*No aplica subsidio* ",
+   "featured": [
+    "conEstudioBiblioteca:S",
+    " conPisoPorcelanato:S",
+    " conZonaLavanderia:S",
+    " nroBanos:2",
+    " nroCuartos:3",
+    " nroGarajes:1",
+    " tipoCalentador:Gas",
+    " tipoCocina:Isla",
+    " tipoDeposito:1",
+    " tipoEstufa:Gas"
+   ],
+   "categoria": "Tradicional",
+   "estrato": 4,
+   "geopoints": [
+    {
+     "address": "sin dirección",
+     "latitude": "4.750451",
+     "name": "Coffe La Salle",
+     "longitude": "-74.032814"
+    },
+    {
+     "address": "avenida laureano gomez - carrera 9",
+     "latitude": "4.745789",
+     "name": "Fruvar - Avenida Laureano Gomez - Carrera 9",
+     "longitude": "-74.03138"
+    },
+    {
+     "address": "cl 168 14b-45",
+     "latitude": "4.746997",
+     "name": "Clinica Renal",
+     "longitude": "-74.036575"
+    },
+    {
+     "address": "kr 8 h # 166 - 77 lc 5",
+     "latitude": "4.745484",
+     "name": "Drogueria Pharma Mas",
+     "longitude": "-74.03066"
+    },
+    {
+     "address": "kr 8 h 172-20",
+     "latitude": "4.750927",
+     "name": "Universidad De San Buenaventura",
+     "longitude": "-74.03059"
+    },
+    {
+     "address": "sin dirección",
+     "latitude": "4.749321",
+     "name": "Colegio Anglo Americano",
+     "longitude": "-74.02862"
+    }
+   ],
+   "distance": null,
+   "OwnerType": "Constructora",
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, SANTA BIBIANA, Bogotá D.C.",
+   "link": "/proyecto/paloverde/23405-C0001-08",
+   "imageLink": "https://multimedia.metrocuadrado.com/23405-C0001-08/23405-C0001-08_1_V2_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 23405-C0001-08 que encontré en Metrocuadrado. Apartamento en Venta, SANTA BIBIANA, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": "Proyecto de vivienda",
+   "areaPrivada": 22.17,
+   "midinmueble": "23405-C0001-08",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "Venta",
+   "mvalorventa": 370672000,
+   "mvalorarriendo": null,
+   "marea": 24.96,
+   "mareac": 24.96,
+   "areaprivada": 22.17,
+   "mnrocuartos": "1",
+   "mnrobanos": "1",
+   "mnrogarajes": "0",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": null,
+   "mbarrio": "SANTA BIBIANA",
+   "mnombrecomunbarrio": "SANTA BIBIANA",
+   "data": {
+    "mprimerafotoinmueble": "23405-C0001-08_1_V2",
+    "murldetalle": "/proyecto/paloverde/23405-C0001-08"
+   },
+   "mnombreproyecto": "PALOVERDE",
+   "midempresa": "13989",
+   "ubicacionaproximada": null,
+   "mestadoinmueble": "Nuevo",
+   "mgrupoid": "01",
+   "morden": null,
+   "moferente": "Builder",
+   "signwall": null,
+   "haswhatsappbot": null,
+   "mgaleriainmueble": [
+    "23405-C0001-08_1_V2",
+    "23405-C0001-08_2_V2",
+    "23405-C0001-08_3_V2"
+   ],
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": "NOVIS",
+   "feria": null,
+   "mnumero_contactos": 14,
+   "CPL": 0,
+   "comment": "Paloverde es un exclusivo proyecto de vivienda ubicado en el norte de Bogotá, en un sector de alta valorización.\nDiseñado para quienes buscan amplitud, confort y una excelente calidad de vida, ofrece espacios modernos con abundante iluminación natural y una distribución pensada para disfrutar cada ambiente.\nLos apartamentos cuentan con áreas construidas desde 22,64 M2 hasta 147,01 M2, distribuidos en 1, 2 y 3 habitaciones amplias.\n\nSu privilegiada ubicación permite un fácil acceso a la autopista norte y calle 100, estaciones de transmilenio, parques públicos, centros médicos, colegios y servicios, convirtiéndolo en una excelente opción para vivir o invertir.\n¡Cónocelo ahora! ",
+   "featured": [
+    "conZonaLavanderia:S",
+    " nroBanos:1",
+    " nroCuartos:1",
+    " nroGarajes:0",
+    " tipoCalentador:Electrico",
+    " tipoCocina:Abierta",
+    " tipoDeposito:0",
+    " tipoEstufa:Gas"
+   ],
+   "categoria": "Tradicional",
+   "estrato": 6,
+   "geopoints": [
+    {
+     "address": "carrera 21",
+     "latitude": "4.6870365",
+     "name": "Hatsuhaa",
+     "longitude": "-74.05458"
+    },
+    {
+     "address": "autopista norte",
+     "latitude": "4.687953",
+     "name": "Jaamsa",
+     "longitude": "-74.05651"
+    },
+    {
+     "address": "avenida calle 100",
+     "latitude": "4.6866317",
+     "name": "Drogueria Alemana - Avenida Calle 100",
+     "longitude": "-74.05429"
+    },
+    {
+     "address": "calle 101 19a-28",
+     "latitude": "4.6876025",
+     "name": "Garabatos",
+     "longitude": "-74.05295"
+    },
+    {
+     "address": "sin dirección",
+     "latitude": "4.686105",
+     "name": "Av Villas - Transversal 23",
+     "longitude": "-74.056244"
+    },
+    {
+     "address": "autopista norte",
+     "latitude": "4.690464",
+     "name": "Direct Tv - Autopista Norte",
+     "longitude": "-74.05598"
+    }
+   ],
+   "distance": null,
+   "OwnerType": "Constructora",
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, SANTA BARBARA, Bogotá D.C.",
+   "link": "/proyecto/edificio-balmes-santa-barbara/15315-C0001-04",
+   "imageLink": "https://multimedia.metrocuadrado.com/6936/6936_1_V1_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 15315-C0001-04 que encontré en Metrocuadrado. Apartamento en Venta, SANTA BARBARA, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": "Proyecto de vivienda",
+   "areaPrivada": 22.46,
+   "midinmueble": "15315-C0001-04",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "Venta",
+   "mvalorventa": 395205000,
+   "mvalorarriendo": null,
+   "marea": 27.7,
+   "mareac": 27.7,
+   "areaprivada": 22.46,
+   "mnrocuartos": "1",
+   "mnrobanos": "1",
+   "mnrogarajes": "0",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": {
+    "id": "1",
+    "nombre": "Norte"
+   },
+   "mbarrio": "SANTA BARBARA",
+   "mnombrecomunbarrio": "SANTA BARBARA",
+   "data": {
+    "mprimerafotoinmueble": "6936_1_V1",
+    "murldetalle": "/proyecto/edificio-balmes-santa-barbara/15315-C0001-04"
+   },
+   "mnombreproyecto": "EDIFICIO BALMES SANTA BARBARA",
+   "midempresa": "6355",
+   "ubicacionaproximada": null,
+   "mestadoinmueble": "Nuevo",
+   "mgrupoid": "02",
+   "morden": null,
+   "moferente": "Builder",
+   "signwall": null,
+   "haswhatsappbot": null,
+   "mgaleriainmueble": null,
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": "NOVIS",
+   "feria": {
+    "url": "feria-de-inversion"
+   },
+   "mnumero_contactos": 1,
+   "CPL": 38,
+   "comment": "Edificio de cinco pisos, con 32 Unidades Inmoniliarias diseñadas con estilo de Apartasuites, Monoespacio de 25 m2, 34,01 m2 y 39,59 m2 con alcoba independiente, totalmente terminados con excelente diseño interior. \n\nEl Edificio cuenta con portería y lobby, sauna, gimnasio,  rooftop recreativo, ascensor, lavandería comunal y planta eléctrica. Localizado en zona de alta ocupación de arrendamiento, con cercanía al centro de negocios de la Av. Carrera 7 - Av. Calle 116, con alta demanda de estudiantes de Universidad Militar,  Universidad del Bosque y Centros de Arte de la zona. Existe también un alto “Turismo Médico” por la cercanía a Clínica Santa Fe, del Bosque y Centros Médicos; inversión ideal para rentar o vivir, rodeado de parques y recorridos verdes y de recreación, comercio y restaurantes exclusivos en la Calle 109 y 122, Usaquen, Centro Comercial Unicentro y Santa Bárbara. Localizado en una de las zonas de mayor valorización de Bogota, que ha superado el 6% anual.",
+   "featured": [
+    "areaTerraza:16,87",
+    " conGarajeCubierto:S",
+    " conMuebles:S",
+    " conParqueaderoPropio:S",
+    " conTerrazaBalcon:Terraza",
+    " instalacionGas:Ninguna",
+    " nroBanos:1",
+    " nroCuartos:1",
+    " nroGarajes:0",
+    " tipoCalentador:Gas",
+    " tipoCocina:Lineal",
+    " tipoComedor:Sala-comedor",
+    " tipoDeposito:0",
+    " tipoEstufa:Electrica"
+   ],
+   "categoria": "Tradicional",
+   "estrato": 6,
+   "geopoints": [
+    {
+     "address": "carrera 12",
+     "latitude": "4.6950336",
+     "name": "Dream Home",
+     "longitude": "-74.0395"
+    },
+    {
+     "address": "av 116 13-35 of 102",
+     "latitude": "4.695377",
+     "name": "Camara De Comercio Colombo-checa-holding Genesis",
+     "longitude": "-74.03961"
+    },
+    {
+     "address": "sin dirección",
+     "latitude": "4.6956635",
+     "name": "Tienda D'todo",
+     "longitude": "-74.03903"
+    },
+    {
+     "address": "cl 116 # 11 c - 50",
+     "latitude": "4.69557",
+     "name": "Inversiones Vision 2000 N Y P S.a.s.",
+     "longitude": "-74.03899"
+    },
+    {
+     "address": "carrera 11",
+     "latitude": "4.6953745",
+     "name": "Hsbc - Carrera 11",
+     "longitude": "-74.037254"
+    },
+    {
+     "address": "carrera 13 118-29",
+     "latitude": "4.6972966",
+     "name": "Ajiaco Y Frijoles",
+     "longitude": "-74.04006"
+    }
+   ],
+   "distance": null,
+   "OwnerType": "Constructora",
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, PALOQUEMAO, Bogotá D.C.",
+   "link": "/proyecto/miradores-de-san-façon/1572-C0076-03",
+   "imageLink": "https://multimedia.metrocuadrado.com/1572-C0076-03/1572-C0076-03_1_V6_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 1572-C0076-03 que encontré en Metrocuadrado. Apartamento en Venta, PALOQUEMAO, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": "Proyecto de vivienda",
+   "areaPrivada": 34.5,
+   "midinmueble": "1572-C0076-03",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "Venta",
+   "mvalorventa": 295999000,
+   "mvalorarriendo": null,
+   "marea": 40.5,
+   "mareac": 40.5,
+   "areaprivada": 34.5,
+   "mnrocuartos": "2",
+   "mnrobanos": "1",
+   "mnrogarajes": "0",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": null,
+   "mbarrio": "PALOQUEMAO",
+   "mnombrecomunbarrio": "PALOQUEMAO",
+   "data": {
+    "mprimerafotoinmueble": "1572-C0076-03_1_V6",
+    "murldetalle": "/proyecto/miradores-de-san-façon/1572-C0076-03"
+   },
+   "mnombreproyecto": "Miradores de San Façon",
+   "midempresa": "182",
+   "ubicacionaproximada": null,
+   "mestadoinmueble": "Nuevo",
+   "mgrupoid": "04",
+   "morden": null,
+   "moferente": "Builder",
+   "signwall": null,
+   "haswhatsappbot": null,
+   "mgaleriainmueble": [
+    "1572-C0076-03_1_V6",
+    "1572-C0076-03_2_V6",
+    "1572-C0076-03_3_V6",
+    "1572-C0076-03_4_V6",
+    "1572-C0076-03_5_V6",
+    "1572-C0076-03_6_V6",
+    "1572-C0076-03_7_V6",
+    "1572-C0076-03_8_V6",
+    "1572-C0076-03_9_V6",
+    "1572-C0076-03_10_FP_V6",
+    "1572-C0076-03_11_FP_V6"
+   ],
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": "VIS",
+   "feria": null,
+   "mnumero_contactos": 69,
+   "CPL": 0,
+   "comment": "Miradores de San Façon es un proyecto con subsidio (VIS), que transforma el sector con un entorno más residencial, ubicado estratégicamente en el centro de Bogotá, sobre la calle 19, cerca a la carrera 30 (NQS), TransMilenio, Mall Plaza y la Plaza de Paloquemao. \nEl conjunto cuenta con 2 torres de 23 y 24 pisos, con una gran variedad de zonas comunes que incluyen espacios de coworking, gimnasio, cancha múltiple y terraza BBQ, además de un parque público de 3.200 m².\nApartamentos muy bien distribuidos en áreas desde 37.5 hasta 40,5 m², con 2 habitaciones, 1 baño, sala - comedor, cocina, zona de ropas independiente y balcón tipo francés que garantiza excelente iluminación.  \n\nSi estás buscando Apartamentos VIS en Bogotá, Regístrate y descubre por qué Miradores de San Façon es el mejor proyecto VIS de la zona.",
+   "featured": [
+    "nroBanos:1",
+    " nroCuartos:2",
+    " nroGarajes:0",
+    " tipoCalentador:Gas",
+    " tipoCocina:Abierta",
+    " tipoDeposito:0",
+    " tipoEstufa:Gas"
+   ],
+   "categoria": "Tradicional",
+   "estrato": 3,
+   "geopoints": [
+    {
+     "address": "sin dirección",
+     "latitude": "4.613926",
+     "name": "El Listón - Carrera 22",
+     "longitude": "-74.083954"
+    },
+    {
+     "address": "carrera 22",
+     "latitude": "4.6143303",
+     "name": "Camisería Inglesa",
+     "longitude": "-74.083984"
+    },
+    {
+     "address": "carrera 22 17 - 60 17-60",
+     "latitude": "4.612764",
+     "name": "Gráficas E Ingeniería Sas - Carrera 22 17 - 60 17-60",
+     "longitude": "-74.08471"
+    },
+    {
+     "address": "avenida calle 19",
+     "latitude": "4.616253",
+     "name": "Plaza De Mercado De Paloquemao",
+     "longitude": "-74.08497"
+    },
+    {
+     "address": "transversal 22",
+     "latitude": "4.6116176",
+     "name": "Polytech",
+     "longitude": "-74.085304"
+    },
+    {
+     "address": "sin dirección",
+     "latitude": "4.6124325",
+     "name": "Colegio Nuestra Señora De La Presentación",
+     "longitude": "-74.08103"
+    }
+   ],
+   "distance": null,
+   "OwnerType": "Constructora",
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, Bella Suiza, Bogotá D.C.",
+   "link": "/inmueble/venta-apartamento-bogota-bella-suiza-2-habitaciones-2-banos-2-garajes/2266-M7271603",
+   "imageLink": "https://multimedia.metrocuadrado.com/2266-M7271603/2266-M7271603_37_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 2266-M7271603 que encontré en Metrocuadrado. Apartamento en Venta, Bella Suiza, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": null,
+   "areaPrivada": null,
+   "midinmueble": "2266-M7271603",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "venta",
+   "mvalorventa": 625500000,
+   "mvalorarriendo": 0,
+   "marea": 79,
+   "mareac": 85,
+   "areaprivada": null,
+   "mnrocuartos": "2",
+   "mnrobanos": "2",
+   "mnrogarajes": "2",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": {
+    "id": "1",
+    "nombre": "Norte"
+   },
+   "mbarrio": "BELLA SUIZA",
+   "mnombrecomunbarrio": "Bella Suiza",
+   "data": {
+    "mvaloradministracion": "950000",
+    "mprimerafotoinmueble": "2266-M7271603_37",
+    "murldetalle": "/inmueble/venta-apartamento-bogota-bella-suiza-2-habitaciones-2-banos-2-garajes/2266-M7271603"
+   },
+   "mnombreproyecto": null,
+   "midempresa": "2727",
+   "ubicacionaproximada": "N",
+   "mestadoinmueble": "Usado",
+   "mgrupoid": "01",
+   "morden": "0.3142",
+   "moferente": "RealEstate",
+   "signwall": "N",
+   "haswhatsappbot": "S",
+   "mgaleriainmueble": [
+    "2266-M7271603_37",
+    "2266-M7271603_38",
+    "2266-M7271603_39",
+    "2266-M7271603_40",
+    "2266-M7271603_41",
+    "2266-M7271603_42",
+    "2266-M7271603_43",
+    "2266-M7271603_44",
+    "2266-M7271603_45",
+    "2266-M7271603_46",
+    "2266-M7271603_47",
+    "2266-M7271603_48",
+    "2266-M7271603_49",
+    "2266-M7271603_50",
+    "2266-M7271603_51",
+    "2266-M7271603_52",
+    "2266-M7271603_53",
+    "2266-M7271603_54"
+   ],
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": {
+    "nitro": {
+     "state": "A",
+     "startDate": "2026-12-12T17:42:59.567Z"
+    }
+   },
+   "tipovivienda": null,
+   "feria": null,
+   "mnumero_contactos": 1,
+   "comment": "¿Más tiempo en tu balcón y menos en el trancón? Si trabajas o estudias en el norte de Bogotá, ¡este apartamento en venta en Bella Suiza puede cambiar tu estilo de vida!\n\nUna ubicación estratégica para ejecutivos, parejas jóvenes y universitarios que buscan independencia, comodidad y calidad de vida. Cerca de la Universidad El Bosque, la Fundación Santa Fe, Unicentro, centros empresariales, supermercados y parques. Disfruta también de la oferta gastronómica y cultural de Usaquén, con fácil acceso a la carrera Séptima, calle 127 y transporte público.\n\n¿ Sus 85 m²  espacios luminosos, 2 alcobas, 2 baños completos, baño social, cocina integral, zona de lavandería y un balcón con vista panorámica para desconectarte al finalizar el día. El edificio cuenta con gimnasio, salón comunal, zonas verdes, ascensor, vigilancia 247 y parqueaderos para visitantes.\n\n¡Invierte en una ubicación que también te permita disfrutar de tu tiempo ¿Te gustaría vivir aquí? Contác",
+   "featured": [
+    "area:79",
+    " areaConstruida:85",
+    " ascensor:S",
+    " banosAuxiliar:S",
+    " cercaAHospitales:S",
+    " cercaARestaurantes:S",
+    " cercaATiendasDeBarrio:S",
+    " cercaColegioUniversidad:S",
+    " cercaParque:S",
+    " cercaTransportePublico:S",
+    " conBanoServicio_o:S",
+    " conCalefaccion:S",
+    " conChimenea:S",
+    " conCocinaIntegral_o:S",
+    " conGimnasio:S",
+    " conParqueaderoVisitantes_o:S",
+    " conVigilancia-cb:S",
+    " conVistaPanoramica:S",
+    " conZonaLavanderia:S",
+    " conZonasVerdes:S",
+    " horno:S",
+    " luzEnLaManana:S",
+    " nroBanos:2",
+    " nroCuartos:2",
+    " nroGarajes:2",
+    " nroPiso:2",
+    " porteria:S",
+    " recepcionLobby:S",
+    " shutDeBasura:S",
+    " terrazaBalcon:Balcón",
+    " tiempoConstruido:Entre 10 y 20 años",
+    " tipoDeposito:1",
+    " zonaResidencial:S"
+   ],
+   "categoria": "Tradicional",
+   "estrato": 5,
+   "geopoints": [
+    {
+     "address": "sin dirección",
+     "latitude": "4.702586",
+     "name": "Escuela De Gastronomia",
+     "longitude": "-74.03127"
+    },
+    {
+     "address": "carrera 7c",
+     "latitude": "4.702653",
+     "name": "Centro De Panaderia Y Pasteleria",
+     "longitude": "-74.03133"
+    },
+    {
+     "address": "sin dirección",
+     "latitude": "4.7024465",
+     "name": "Br. Santa Bárbara Oriental - Avenida Calle 127",
+     "longitude": "-74.03047"
+    },
+    {
+     "address": "sin dirección",
+     "latitude": "4.7024417",
+     "name": "Chez Jack",
+     "longitude": "-74.0318"
+    },
+    {
+     "address": "avenida callejas - calle 127",
+     "latitude": "4.7031465",
+     "name": "Escuela De Danza Petipa",
+     "longitude": "-74.03076"
+    },
+    {
+     "address": "carrera 7c",
+     "latitude": "4.701127",
+     "name": "Clínica San Miguel",
+     "longitude": "-74.03179"
+    }
+   ],
+   "distance": null,
+   "OwnerType": "Inmobiliaria",
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, senior suites guaymaral, Bogotá D.C.",
+   "link": "/inmueble/venta-apartamento-bogota-la-granja-1-habitaciones-2-banos-2-garajes/MC6775760",
+   "imageLink": "https://multimedia.metrocuadrado.com/MC6775760/MC6775760_13_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: MC6775760 que encontré en Metrocuadrado. Apartamento en Venta, senior suites guaymaral, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": null,
+   "areaPrivada": null,
+   "midinmueble": "MC6775760",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "venta",
+   "mvalorventa": 819000000,
+   "mvalorarriendo": null,
+   "marea": 111,
+   "mareac": 120,
+   "areaprivada": null,
+   "mnrocuartos": "1",
+   "mnrobanos": "2",
+   "mnrogarajes": "2",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": {
+    "id": "4",
+    "nombre": "Occidental"
+   },
+   "mbarrio": "LA GRANJA",
+   "mnombrecomunbarrio": "senior suites guaymaral",
+   "data": {
+    "mvaloradministracion": "1500000",
+    "mprimerafotoinmueble": "MC6775760_13",
+    "murldetalle": "/inmueble/venta-apartamento-bogota-la-granja-1-habitaciones-2-banos-2-garajes/MC6775760"
+   },
+   "mnombreproyecto": null,
+   "midempresa": "",
+   "ubicacionaproximada": "N",
+   "mestadoinmueble": "Usado",
+   "mgrupoid": "01",
+   "morden": "0.7016",
+   "moferente": "Seller",
+   "signwall": null,
+   "haswhatsappbot": null,
+   "mgaleriainmueble": [
+    "MC6775760_13",
+    "MC6775760_2",
+    "MC6775760_7",
+    "MC6775760_15",
+    "MC6775760_9",
+    "MC6775760_3",
+    "MC6775760_6",
+    "MC6775760_1",
+    "MC6775760_4",
+    "MC6775760_12",
+    "MC6775760_5",
+    "MC6775760_8",
+    "MC6775760_10",
+    "MC6775760_11",
+    "MC6775760_14"
+   ],
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": {
+    "nitro": {
+     "endDate": "2026-12-21T17:39:40.407Z",
+     "state": "A",
+     "startDate": "2026-12-14T17:39:40.407Z"
+    }
+   },
+   "tipovivienda": null,
+   "feria": null,
+   "mnumero_contactos": 0,
+   "comment": "Apartamento de 120 metros en el conjunto Senior suites guaymaral, tiene una alcoba, estudio, dos baños, lavandería, zona social amplia con balcón y dos garajes. El conjunto cuenta con club house completo, con piscina, gimnasio, zonas húmedas, oratorio, salas de juegos y lectura, salón comunal y restaurante. Ideal para vivir en comunidad. ",
+   "featured": [
+    "area:111",
+    " areaConstruida:120",
+    " ascensor:S",
+    " banosAuxiliar:S",
+    " caracteristicasParqueadero:Cubierto",
+    " cercaSupermercado:S",
+    " cercaTransportePublico:S",
+    " conCitofono:S",
+    " conCocinaAmericana_o:S",
+    " conCocinaIntegral_o:S",
+    " conCuartoUtil-cb:S",
+    " conEstudioBiblioteca_o:S",
+    " conParqueaderoVisitantes_o:S",
+    " conPiscina:S",
+    " conPisoMadera_o:S",
+    " conSalonComunal:S",
+    " conZonaLavanderia-cb:S",
+    " conZonasVerdes:S",
+    " controlTermico:S",
+    " enConjuntoCerrado_o:S",
+    " horno:S",
+    " lavaplatos:S",
+    " luzEnLaTarde:S",
+    " nroBanos:2",
+    " nroCuartos:1",
+    " nroGarajes:2",
+    " nroPiso:2",
+    " porteria:S",
+    " recepcionLobby:S",
+    " shutDeBasura:S",
+    " tiempoConstruido:Entre 0 y 5 años",
+    " tipoGaraje:Independiente",
+    " walkingCloset:S"
+   ],
+   "categoria": "Tradicional",
+   "estrato": 4,
+   "geopoints": [
+    {
+     "address": "carrera 78bis",
+     "latitude": "4.6973643",
+     "name": "Supermercado Salsamentaria",
+     "longitude": "-74.096504"
+    },
+    {
+     "address": "calle 77a",
+     "latitude": "4.697322",
+     "name": "Pan Y Sabor Express",
+     "longitude": "-74.09667"
+    },
+    {
+     "address": "calle 77a",
+     "latitude": "4.6972184",
+     "name": "Perfecta",
+     "longitude": "-74.09656"
+    },
+    {
+     "address": "cl 77a 78-56",
+     "latitude": "4.697701",
+     "name": "Parroquia San Juan Evangelista",
+     "longitude": "-74.096954"
+    },
+    {
+     "address": "carrera 78a carrera 78 a no. 77 a 62",
+     "latitude": "4.698238",
+     "name": "Uri Engativa",
+     "longitude": "-74.09672"
+    },
+    {
+     "address": "carrera 78a",
+     "latitude": "4.6984367",
+     "name": "Restaurante Lucas",
+     "longitude": "-74.09657"
+    }
+   ],
+   "distance": null,
+   "OwnerType": "Persona natural",
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  }
+ ],
+ "recommended": [],
+ "highlights": [
+  {
+   "title": "Apartamento en Venta, Parque Los Lagartos, Bogotá D.C.",
+   "link": "/inmueble/venta-apartamento-bogota-parque-los-lagartos-4-habitaciones-5-banos-3-garajes/20362-M7258325",
+   "imageLink": "https://multimedia.metrocuadrado.com/20362-M7258325/20362-M7258325_41_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 20362-M7258325 que encontré en Metrocuadrado. Apartamento en Venta, Parque Los Lagartos, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": null,
+   "areaPrivada": null,
+   "midinmueble": "20362-M7258325",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "venta",
+   "mvalorventa": 1400000000,
+   "mvalorarriendo": null,
+   "marea": 220,
+   "mareac": 216,
+   "areaprivada": null,
+   "mnrocuartos": "4",
+   "mnrobanos": "5",
+   "mnrogarajes": "3",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": null,
+   "mbarrio": "PARQUE LOS LAGARTOS",
+   "mnombrecomunbarrio": "Parque Los Lagartos",
+   "data": {
+    "mvaloradministracion": "1500000",
+    "mprimerafotoinmueble": "20362-M7258325_41",
+    "murldetalle": "/inmueble/venta-apartamento-bogota-parque-los-lagartos-4-habitaciones-5-banos-3-garajes/20362-M7258325"
+   },
+   "mnombreproyecto": null,
+   "midempresa": "10946",
+   "ubicacionaproximada": null,
+   "mestadoinmueble": "Usado",
+   "mgrupoid": null,
+   "morden": null,
+   "moferente": null,
+   "signwall": "N",
+   "haswhatsappbot": "S",
+   "mgaleriainmueble": null,
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": null,
+   "feria": null,
+   "mnumero_contactos": null,
+   "comment": null,
+   "featured": null,
+   "categoria": null,
+   "estrato": null,
+   "geopoints": null,
+   "distance": null,
+   "OwnerType": null,
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, ALTOS DE MONTEARROYO, Bogotá D.C.",
+   "link": "/inmueble/venta-apartamento-bogota-monte-arroyo-3-habitaciones-4-banos-3-garajes/17016-M7255705",
+   "imageLink": "https://multimedia.metrocuadrado.com/17016-M7255705/17016-M7255705_10_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 17016-M7255705 que encontré en Metrocuadrado. Apartamento en Venta, ALTOS DE MONTEARROYO, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": null,
+   "areaPrivada": null,
+   "midinmueble": "17016-M7255705",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "venta",
+   "mvalorventa": 2200000000,
+   "mvalorarriendo": 0,
+   "marea": 230.5,
+   "mareac": 230.5,
+   "areaprivada": null,
+   "mnrocuartos": "3",
+   "mnrobanos": "4",
+   "mnrogarajes": "3",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": {
+    "id": "102",
+    "nombre": "Otros"
+   },
+   "mbarrio": "MONTE ARROYO",
+   "mnombrecomunbarrio": "ALTOS DE MONTEARROYO",
+   "data": {
+    "mvaloradministracion": "2353000",
+    "mprimerafotoinmueble": "17016-M7255705_10",
+    "murldetalle": "/inmueble/venta-apartamento-bogota-monte-arroyo-3-habitaciones-4-banos-3-garajes/17016-M7255705"
+   },
+   "mnombreproyecto": null,
+   "midempresa": "7600",
+   "ubicacionaproximada": "N",
+   "mestadoinmueble": "Usado",
+   "mgrupoid": null,
+   "morden": null,
+   "moferente": null,
+   "signwall": "N",
+   "haswhatsappbot": "S",
+   "mgaleriainmueble": null,
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": null,
+   "feria": null,
+   "mnumero_contactos": null,
+   "comment": null,
+   "featured": null,
+   "categoria": null,
+   "estrato": null,
+   "geopoints": null,
+   "distance": null,
+   "OwnerType": null,
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  },
+  {
+   "title": "Apartamento en Venta, CHICO SAN PATRICIO, Bogotá D.C.",
+   "link": "/inmueble/venta-apartamento-bogota-san-patricio-2-habitaciones-2-banos-2-garajes/10139-M7281735",
+   "imageLink": "https://multimedia.metrocuadrado.com/10139-M7281735/10139-M7281735_19_p.jpg",
+   "whatsappMessage": "Hola, estoy interesado en el anuncio con ID: 10139-M7281735 que encontré en Metrocuadrado. Apartamento en Venta, CHICO SAN PATRICIO, Bogotá D.C. https://www.metrocuadrado.com",
+   "badge": null,
+   "areaPrivada": null,
+   "midinmueble": "10139-M7281735",
+   "reference1": null,
+   "codigoexterno": null,
+   "mtipoinmueble": {
+    "id": "1",
+    "nombre": "Apartamento"
+   },
+   "mtiponegocio": "venta",
+   "mvalorventa": 670000000,
+   "mvalorarriendo": 0,
+   "marea": 69,
+   "mareac": 69,
+   "areaprivada": null,
+   "mnrocuartos": "2",
+   "mnrobanos": "2",
+   "mnrogarajes": "2",
+   "mciudad": {
+    "id": "1",
+    "nombre": "Bogotá D.C."
+   },
+   "ptags": null,
+   "mzona": {
+    "id": "102",
+    "nombre": "Otros"
+   },
+   "mbarrio": "SAN PATRICIO",
+   "mnombrecomunbarrio": "CHICO SAN PATRICIO",
+   "data": {
+    "mvaloradministracion": "800000",
+    "mprimerafotoinmueble": "10139-M7281735_19",
+    "murldetalle": "/inmueble/venta-apartamento-bogota-san-patricio-2-habitaciones-2-banos-2-garajes/10139-M7281735"
+   },
+   "mnombreproyecto": null,
+   "midempresa": "4312",
+   "ubicacionaproximada": "S",
+   "mestadoinmueble": "Usado",
+   "mgrupoid": null,
+   "morden": null,
+   "moferente": null,
+   "signwall": "N",
+   "haswhatsappbot": "S",
+   "mgaleriainmueble": null,
+   "haswhatsappotp": null,
+   "cobertura": [],
+   "packages": null,
+   "tipovivienda": null,
+   "feria": null,
+   "mnumero_contactos": null,
+   "comment": null,
+   "featured": null,
+   "categoria": null,
+   "estrato": null,
+   "geopoints": null,
+   "distance": null,
+   "OwnerType": null,
+   "hasWhatsapp": true,
+   "hasPhone": true,
+   "ct": "redacted"
+  }
+ ],
+ "filters": {
+  "realEstateTypeList": [
+   "apartamento"
+  ],
+  "realEstateBusinessList": [
+   "venta"
+  ],
+  "realEstateStatusList": null,
+  "city": "bogota",
+  "region": "CUNDINAMARCA",
+  "zone": null,
+  "sector": null,
+  "neighborhood": null,
+  "neighborhoodOriginal": null,
+  "locationTerm": null,
+  "locationsList": null,
+  "areaRange": null,
+  "saleRange": null,
+  "leaseRange": null,
+  "roomList": null,
+  "bathroomList": null,
+  "garageList": null,
+  "tagList": null,
+  "realEstateAgeList": null,
+  "amenities": null,
+  "keywords": null,
+  "stratumList": null,
+  "basicList": null,
+  "geo": null,
+  "from": 50,
+  "size": 50,
+  "sortField": "morden",
+  "sortOrder": "desc",
+  "seo": null,
+  "realEstateStatus": null,
+  "companyId": null,
+  "highlightsRequest": true,
+  "movileRequest": false,
+  "micrositeSearch": false,
+  "latitudeGeoPlaces": null,
+  "longitudeGeoPlaces": null,
+  "id": null,
+  "byPoint": null,
+  "latitude": null,
+  "longitude": null,
+  "distance": 2,
+  "polygon": null,
+  "typeHousingProject": null,
+  "metrofair": null,
+  "propertyId": null,
+  "fairTagCategory": null,
+  "categoriaList": null,
+  "contactosRange": null,
+  "ownerType": null,
+  "cplrange": null
+ },
+ "formFilters": [
+  {
+   "type": "tags",
+   "filter": [
+    {
+     "id": 1,
+     "name": "Negociable",
+     "totalProperties": 92
+    },
+    {
+     "id": 10,
+     "name": "Con vista",
+     "totalProperties": 35
+    },
+    {
+     "id": 6,
+     "name": "Bajó de precio",
+     "totalProperties": 46
+    },
+    {
+     "id": 2,
+     "name": "Para estrenar",
+     "totalProperties": 23
+    },
+    {
+     "id": 12,
+     "name": "Disponible ahora",
+     "totalProperties": 41
+    },
+    {
+     "id": 3,
+     "name": "Renovado",
+     "totalProperties": 26
+    },
+    {
+     "id": 5,
+     "name": "Rentas cortas",
+     "totalProperties": 7
+    },
+    {
+     "id": 7,
+     "name": "Para inversión",
+     "totalProperties": 7
+    },
+    {
+     "id": 9,
+     "name": "Con accesibilidad",
+     "totalProperties": 1
+    }
+   ]
+  }
+ ]
+}

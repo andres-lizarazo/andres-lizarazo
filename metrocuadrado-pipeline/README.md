@@ -1,0 +1,213 @@
+# Pipeline metrocuadrado.com → DuckDB → Excel / Notebook / App
+
+Toma una "foto" periódica de los avisos de [metrocuadrado.com](https://www.metrocuadrado.com),
+la guarda localmente con historial y la deja lista para filtrar por variables que el sitio
+**no** deja filtrar: precio/m², administración, piso, antigüedad, amenidades concretas,
+tipo de oferente, días publicado, bajadas de precio, distancia a transporte y texto libre
+en la descripción.
+
+Todo corre local en Python. No usa servicios pagos ni API keys.
+
+```
+config/search.yaml ─► plan ─► list ─► transform ─► detail ─► transform ─► export
+                      │       │        │            │                      ├─ Excel (exports/*.xlsx)
+                      │       │        │            │                      ├─ Parquet
+                      │       │        │            │                      ├─ notebooks/01_exploracion.ipynb
+                      │       │        │            │                      └─ app Dash (m2 app)
+                      │       │        └─ DuckDB data/m2.duckdb (listings, historial, features, pois...)
+                      │       └─ JSON crudo gz data/raw/<run_id>/list/   (bronze, re-procesable)
+                      └─ parte cada búsqueda por rango de precio (la API pagina máx. 10.000)
+```
+
+Cómo funciona el sitio por dentro (API, campos, trampas): [docs/como-funciona-metrocuadrado.md](docs/como-funciona-metrocuadrado.md).
+
+## Instalación
+
+Requiere Python 3.11 o superior.
+
+```bash
+cd metrocuadrado-pipeline
+```
+
+```bash
+python -m venv .venv
+```
+
+```bash
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+```
+
+```bash
+pip install -e ".[all]"           # pipeline + app Dash + notebooks + tests
+```
+
+Si solo quieres el pipeline sin la app ni los notebooks: `pip install -e .`
+
+## Uso rápido
+
+```bash
+m2 plan                 # cuántos avisos hay y cómo se van a partir (≈30 s, no descarga avisos)
+```
+
+```bash
+m2 run                  # corrida completa: listado + detalle (hasta 1.500) + Excel
+```
+
+```bash
+m2 app                  # abre http://127.0.0.1:8050 con filtros, mapa y tabla
+```
+
+Para una prueba corta antes de la primera corrida completa:
+
+```bash
+m2 run --only casa:arriendo --max-pages 3 --max-details 20
+```
+
+### Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `m2 plan [--only casa:venta]` | Cuenta avisos por combinación y muestra las particiones |
+| `m2 list [--only ...] [--max-pages N] [--resume RUN_ID]` | Descarga el listado y lo guarda crudo. `--resume` continúa una corrida cortada |
+| `m2 transform [--force]` | Carga los crudos nuevos a DuckDB y reconstruye las tablas actuales (`--force` recarga todo) |
+| `m2 detail [--max N]` | Descarga el detalle de los avisos nuevos o modificados |
+| `m2 export [-f xlsx\|parquet\|all]` | Exporta los avisos activos |
+| `m2 run [...]` | Todo lo anterior en orden (`--skip-details`, `--max-details N`, `-f all`) |
+| `m2 stats` | Corridas, cobertura y detalles pendientes |
+| `m2 app [--port 8050]` | App Dash local |
+
+### Tiempos (a 1 petición por segundo)
+
+| Etapa | Primera vez | Corridas siguientes |
+|---|---|---|
+| Listado de Bogotá (apto y casa, venta y arriendo; ~54k avisos, ~1.100 páginas) | ~30 min | ~30 min |
+| Detalle | ~54k avisos ≈ 15–20 h → repártelo en varias noches con el tope `max_per_run` | solo nuevos o modificados (cientos) |
+
+El detalle es **reanudable**: cada aviso se guarda al bajarlo, así que si cortas el proceso
+la siguiente corrida sigue donde quedó. Mientras un aviso no tenga detalle, su ubicación
+se aproxima con el centroide de los lugares cercanos que trae el listado (error mediano
+~400 m). En la app y en Excel, la columna `coord_source` dice `detalle` o `aprox_pois`.
+
+## Configuración (`config/search.yaml`)
+
+- `searches`: ciudades, tipos (`apartamento`, `casa`, también `oficina`, `local`, `lote`...) y
+  negocios (`venta`, `arriendo`). Para sumar Medellín, por ejemplo, descomenta el bloque de ejemplo.
+- `http.requests_per_second`: velocidad. **No la subas mucho**: el sitio tiene protección
+  anti-bots y no queremos molestar.
+- `detail.max_per_run`: tope de detalles por corrida. `detail.max_age_days`: cada cuántos días
+  re-descargar el detalle de un aviso que no cambió.
+
+## Las tres formas de consultar los datos
+
+### 1. Excel
+
+`m2 export` (o `m2 run`) genera `exports/m2_<fecha>.xlsx` con las hojas **Venta**, **Arriendo**,
+**Bajadas de precio**, **Nuevos 7 días** y **Diccionario**. Cada hoja tiene autofiltros,
+encabezados congelados, formato de moneda y un link "ver aviso".
+
+### 2. Notebook (pandas + matplotlib + seaborn)
+
+```bash
+jupyter lab notebooks/01_exploracion.ipynb
+```
+
+Trae una celda de **"Mis filtros"** reutilizable y gráficos: precio/m² por zona,
+un heatmap de zona × estrato, precio vs. área, administración por estrato, la prima de
+precio por amenidad, la evolución entre corridas y la exportación de tu selección a Excel.
+
+También puedes consultar DuckDB directo con SQL:
+
+```python
+import duckdb
+con = duckdb.connect("data/m2.duckdb", read_only=True)
+con.sql("""
+    SELECT url, price, price_m2, admin_fee, piso, neighborhood
+    FROM listings
+    WHERE is_active AND business_type = 'venta' AND stratum IN (4, 5)
+      AND price_m2 < 8000000 AND ascensor AND piso >= 5
+    ORDER BY price_m2
+""").df()
+```
+
+### 3. App Dash
+
+`m2 app` → http://127.0.0.1:8050. Incluye filtros (precio, precio/m², área, administración,
+habitaciones, baños, garajes, piso, estrato, zona/barrio, antigüedad, oferente, estado,
+amenidades obligatorias, texto en la descripción, "bajó de precio" y "coordenada exacta"),
+indicadores, un mapa coloreado por precio/m², un histograma, la mediana por zona y una tabla
+ordenable con link al aviso. El botón **Descargar** baja lo filtrado en CSV o Excel.
+
+El mapa usa tiles de CARTO/OpenStreetMap (necesita internet). Sin conexión:
+`M2_MAP_STYLE=white-bg m2 app`.
+
+> DuckDB permite un solo proceso escribiendo a la vez: cierra la app y el notebook antes de correr `m2 run`.
+> Si los dejas abiertos, la app sigue mostrando la última carga (botón **Recargar datos**).
+
+## Programar la corrida (por ejemplo, cada noche)
+
+**macOS / Linux (cron)**: `crontab -e` y agrega una línea (corre a las 2:17 a. m.):
+
+```
+17 2 * * * cd /ruta/a/metrocuadrado-pipeline && .venv/bin/m2 run >> data/cron.log 2>&1
+```
+
+**Windows (Programador de tareas)**: crea una tarea diaria con la acción
+`C:\ruta\metrocuadrado-pipeline\.venv\Scripts\m2.exe` y argumento `run`, con
+"Iniciar en" = la carpeta del proyecto.
+
+Cada corrida agrega una foto al historial (`listing_snapshots`). Así aparecen las
+bajadas de precio, los avisos nuevos y los que se retiraron (`is_active = false`).
+
+## Tablas en DuckDB
+
+| Tabla | Grano | Para qué |
+|---|---|---|
+| `listings` | aviso (id + negocio) | **la tabla principal**: estado actual + detalle + derivados |
+| `list_items` | aviso × corrida | foto completa de cada corrida (historial) |
+| `listing_snapshots` | vista | precio/admin por corrida |
+| `details` | inmueble | lo que vino de la página de detalle |
+| `features` | inmueble × característica | todas las ~130 características (`key`, `value`) |
+| `pois` | inmueble × lugar | lugares cercanos con tipo (`transporte`, `educacion`, `salud`...) |
+| `images` | inmueble × foto | URLs de las fotos |
+| `runs`, `run_combos` | corrida | trazabilidad y cobertura |
+
+Columnas derivadas en `listings`: `price_m2` (sobre el área privada), `price_m2_built`,
+`admin_m2`, `monthly_total` (arriendo + admin), `days_seen`, `first_price`, `price_change_pct`,
+`price_dropped`, `price_dropped_last_run`, `is_agency`, `has_video`, `dist_transporte_m`
+(distancia al paradero o estación más cercana entre los lugares cercanos), `coord_source`,
+`is_active`. También hay columnas de características (`piso`, `antiguedad`, `vista`, `tipo_garaje`,
+`n_depositos`...) y booleanas de amenidades (`ascensor`, `gimnasio`, `piscina`, `bbq`, `chimenea`,
+`terraza`, `balcon`, `conjunto_cerrado`, `porteria_vigilancia`, `mascotas`, `amoblado`...).
+
+Un inmueble anunciado como "Venta y Arriendo" aparece dos veces en `listings`: una con
+`business_type = 'venta'` (precio de venta) y otra con `'arriendo'` (canon).
+`business_type_raw` guarda lo que dice el aviso.
+
+## Tests
+
+```bash
+pytest
+```
+
+Los tests usan respuestas reales guardadas en `tests/fixtures/` (con teléfonos anonimizados)
+y un servidor falso, así que no tocan la red.
+
+## Si algo falla
+
+| Síntoma | Causa probable | Qué hacer |
+|---|---|---|
+| `Detenido: N respuestas 403 seguidas` | Protección anti-bots | Espera unas horas, baja `requests_per_second` a 0.5 y reanuda con `m2 list --resume <run_id>` |
+| Cobertura < 98% en `m2 stats` | Cambió la API o hubo cortes | Revisa el log; `m2 list --resume <run_id>` |
+| `parse_error` en detalles | Cambió el HTML del detalle | Revisa `data/raw/<run>/detail_errors/*.html.gz` y la sección 3 de `docs/` |
+| `IO Error: Could not set lock` | La app o el notebook tienen la base abierta | Ciérralos y vuelve a correr |
+| `totalHits` en 0 | La API cambió de parámetros | Sigue la sección 5 de `docs/` para re-descubrirla |
+
+## Uso responsable
+
+- El pipeline va despacio a propósito (1 req/s), respeta `robots.txt` (no toca rutas
+  bloqueadas) y no usa los endpoints de contacto.
+- Úsalo para tu búsqueda personal. Revisa los
+  [Términos y Condiciones](https://www.metrocuadrado.com/metrocuadrado-header/terminoscondiciones/)
+  de metrocuadrado.com antes de cualquier otro uso.
+- Los datos incluyen teléfonos de anunciantes: quedan en tu máquina (`data/` está en `.gitignore`).
+  No los publiques ni los compartas.
