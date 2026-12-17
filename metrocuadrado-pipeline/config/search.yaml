@@ -41,3 +41,7 @@ paths:
   data_dir: data
   export_dir: exports
   db_file: data/m2.duckdb
+  # Corridas cuyas páginas de listado crudas se conservan en data/raw (~41 MB c/u).
+  # Las más viejas se podan al final de `m2 run`; su historia ya está en DuckDB.
+  # null = conservar todas.
+  keep_raw_runs: 30

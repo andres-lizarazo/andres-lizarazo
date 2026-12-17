@@ -151,6 +151,30 @@ def run(
             if fmt in ("parquet", "all"):
                 export_parquet(con, cfg.export_dir)
                 console.log(f"Parquet en {cfg.export_dir}")
+            _prune(cfg, con, cfg.paths.keep_raw_runs)
+
+
+def _prune(cfg: Config, con, keep: Optional[int]) -> None:
+    """Poda los crudos de listado viejos que ya están cargados en la base."""
+    loaded = {r[0] for r in con.execute("SELECT run_id FROM runs").fetchall()}
+    before = storage.raw_size(cfg.data_dir / "raw")
+    pruned = storage.prune_raw(cfg.data_dir, keep, loaded=loaded)
+    if pruned:
+        freed = (before - storage.raw_size(cfg.data_dir / "raw")) / 1e6
+        console.log(f"Crudos podados: {len(pruned)} corridas ({freed:,.0f} MB liberados); "
+                    f"su historia sigue en la base")
+
+
+@app.command()
+def prune(
+    config: Optional[Path] = ConfigOpt,
+    keep: Optional[int] = typer.Option(None, help="Corridas a conservar (por defecto paths.keep_raw_runs)"),
+) -> None:
+    """Borra las páginas de listado crudas de las corridas viejas (la historia queda en DuckDB)."""
+    cfg = _setup(config)
+    with storage.connect(cfg.db_file) as con:
+        run_transform(con, cfg)  # nada se poda sin estar cargado antes
+        _prune(cfg, con, keep if keep is not None else cfg.paths.keep_raw_runs)
 
 
 @app.command()

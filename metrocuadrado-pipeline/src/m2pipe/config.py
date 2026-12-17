@@ -51,6 +51,9 @@ class PathsCfg(BaseModel):
     data_dir: Path = Path("data")
     export_dir: Path = Path("exports")
     db_file: Path = Path("data/m2.duckdb")
+    # Corridas cuyas páginas de listado se conservan en data/raw (None = todas).
+    # La historia no se pierde: ya quedó en DuckDB.
+    keep_raw_runs: int | None = 30
 
 
 class Config(BaseModel):

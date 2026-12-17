@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Iterator
@@ -52,6 +53,37 @@ def iter_list_pages(data_dir: Path, run_id: str) -> Iterator[tuple[str, dict[str
     for part_dir in sorted(p for p in base.iterdir() if p.is_dir()):
         for f in sorted(part_dir.glob("from_*.json.gz")):
             yield part_dir.name, read_json_gz(f)
+
+
+def has_list_pages(data_dir: Path, run_id: str) -> bool:
+    """False si la corrida no bajó listados o si sus crudos ya se podaron."""
+    base = run_dir(data_dir, run_id) / "list"
+    return base.exists() and any(base.glob("*/from_*.json.gz"))
+
+
+def raw_size(path: Path) -> int:
+    return sum(f.stat().st_size for f in path.rglob("*") if f.is_file()) if path.exists() else 0
+
+
+def prune_raw(data_dir: Path, keep: int | None, loaded: set[str] | None = None) -> list[str]:
+    """Borra las páginas de listado de las corridas más viejas.
+
+    Conserva las páginas de las ``keep`` corridas más recientes. De las demás
+    borra solo ``list/``: el ``manifest.json`` y los detalles quedan. Solo poda
+    corridas que ya están cargadas en la base (``loaded``), así la historia
+    queda en DuckDB. ``keep=None`` no borra nada.
+    """
+    if keep is None or keep < 0:
+        return []
+    runs = [r for r in list_runs(data_dir) if has_list_pages(data_dir, r)]
+    old = runs[: max(len(runs) - keep, 0)]
+    pruned = []
+    for run_id in old:
+        if loaded is not None and run_id not in loaded:
+            continue
+        shutil.rmtree(run_dir(data_dir, run_id) / "list")
+        pruned.append(run_id)
+    return pruned
 
 
 def detail_path(data_dir: Path, run_id: str, listing_id: str) -> Path:

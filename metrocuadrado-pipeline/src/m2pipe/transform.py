@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 from datetime import datetime
-import json
 
 import duckdb
 import pandas as pd
@@ -15,7 +16,9 @@ from .normalize import AMENITY_FLAGS, normalize_list_item
 
 log = logging.getLogger(__name__)
 
-# Esquema explícito de las fotos de cada corrida (una fila por aviso y corrida).
+# Esquema explícito de un aviso normalizado. Se guarda una sola vez por versión
+# distinta en ``item_versions``; cada corrida solo agrega filas livianas a
+# ``list_items`` (aviso × corrida) que apuntan a su versión.
 LIST_ITEM_COLUMNS: dict[str, str] = {
     "run_id": "VARCHAR",
     "combo": "VARCHAR",
@@ -81,20 +84,94 @@ LIST_ITEM_COLUMNS: dict[str, str] = {
     **{name: "BOOLEAN" for name in AMENITY_FLAGS},
 }
 
+# Lo que varía entre corridas sin que el aviso cambie: no entra en la versión.
+RUN_FIELDS = ("run_id", "combo", "partition_key", "seen_at", "n_contacts")
 
-def _ensure_list_items(con: duckdb.DuckDBPyConnection) -> None:
-    cols = ",\n    ".join(f'"{c}" {t}' for c, t in LIST_ITEM_COLUMNS.items())
-    con.execute(f"CREATE TABLE IF NOT EXISTS list_items (\n    {cols}\n)")
+# list_items: una fila liviana por aviso y corrida.
+SNAPSHOT_COLUMNS: dict[str, str] = {
+    "run_id": "VARCHAR",
+    "combo": "VARCHAR",
+    "partition_key": "VARCHAR",
+    "seen_at": "TIMESTAMP",
+    "id": "VARCHAR",
+    "business_type": "VARCHAR",
+    "version_hash": "VARCHAR",
+    "list_hash": "VARCHAR",
+    "price": "BIGINT",
+    "admin_fee": "BIGINT",
+    "n_contacts": "INTEGER",
+}
+
+# item_versions: el registro completo, una vez por versión distinta.
+VERSION_COLUMNS: dict[str, str] = {
+    "version_hash": "VARCHAR",
+    **{c: t for c, t in LIST_ITEM_COLUMNS.items() if c not in RUN_FIELDS},
+}
+
+
+def version_hash(rec: dict) -> str:
+    """Huella del registro normalizado sin los datos propios de la corrida."""
+    payload = {c: rec.get(c) for c in VERSION_COLUMNS if c != "version_hash"}
+    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
+def _ensure_table(con: duckdb.DuckDBPyConnection, name: str, columns: dict[str, str]) -> None:
+    cols = ",\n    ".join(f'"{c}" {t}' for c, t in columns.items())
+    con.execute(f"CREATE TABLE IF NOT EXISTS {name} (\n    {cols}\n)")
     # Evolución de esquema: agrega columnas nuevas si el código creció.
-    existing = {r[0] for r in con.execute("DESCRIBE list_items").fetchall()}
-    for c, t in LIST_ITEM_COLUMNS.items():
+    existing = {r[0] for r in con.execute(f"DESCRIBE {name}").fetchall()}
+    for c, t in columns.items():
         if c not in existing:
-            con.execute(f'ALTER TABLE list_items ADD COLUMN "{c}" {t}')
+            con.execute(f'ALTER TABLE {name} ADD COLUMN "{c}" {t}')
 
 
-def load_run(con: duckdb.DuckDBPyConnection, cfg: Config, run_id: str) -> int:
-    """Carga (o recarga) en ``list_items`` los avisos de una corrida."""
-    _ensure_list_items(con)
+def _ensure_tables(con: duckdb.DuckDBPyConnection) -> bool:
+    """Crea ``list_items`` e ``item_versions``. Devuelve True si migró el esquema viejo.
+
+    Hasta la versión anterior ``list_items`` guardaba el registro completo en cada
+    corrida. Si se encuentra ese esquema ancho se borra y hay que recargar todas
+    las corridas desde los crudos.
+    """
+    migrated = False
+    if storage.table_exists(con, "list_items"):
+        existing = {r[0] for r in con.execute("DESCRIBE list_items").fetchall()}
+        if "description" in existing:
+            log.warning(
+                "list_items tiene el esquema viejo (registro completo por corrida): "
+                "lo convierto a item_versions + list_items y recargo las corridas desde data/raw"
+            )
+            con.execute("DROP VIEW IF EXISTS listing_snapshots")
+            con.execute("DROP TABLE list_items")
+            con.execute("DROP TABLE IF EXISTS item_versions")
+            migrated = True
+    _ensure_table(con, "list_items", SNAPSHOT_COLUMNS)
+    _ensure_table(con, "item_versions", VERSION_COLUMNS)
+    return migrated
+
+
+def _insert_df(con: duckdb.DuckDBPyConnection, table: str, columns: dict[str, str], df: pd.DataFrame,
+               where: str = "") -> None:
+    for c in columns:
+        if c not in df.columns:
+            df[c] = None
+    con.register("df_in", df)
+    try:
+        select = ", ".join(f'CAST("{c}" AS {t}) AS "{c}"' for c, t in columns.items())
+        con.execute(f"INSERT INTO {table} BY NAME SELECT {select} FROM df_in {where}")
+    finally:
+        con.unregister("df_in")
+
+
+def load_run(con: duckdb.DuckDBPyConnection, cfg: Config, run_id: str) -> int | None:
+    """Carga (o recarga) los avisos de una corrida.
+
+    Devuelve el número de avisos, o ``None`` si la corrida ya no tiene sus páginas
+    de listado (crudos podados): en ese caso no toca lo que ya hay en la base.
+    """
+    _ensure_tables(con)
+    if not storage.has_list_pages(cfg.data_dir, run_id):
+        return None
     manifest = storage.read_manifest(cfg.data_dir, run_id)
     key_to_combo = {p["key"]: c["combo"] for c in manifest["combos"] for p in c["partitions"]}
     seen_at = datetime.fromisoformat(manifest["started_at"])
@@ -118,6 +195,7 @@ def load_run(con: duckdb.DuckDBPyConnection, cfg: Config, run_id: str) -> int:
             seen.add((rec["id"], business))
             per_combo.setdefault(combo, set()).add(rec["id"])
             rec.update(run_id=run_id, combo=combo, partition_key=part_key, seen_at=seen_at)
+            rec["version_hash"] = version_hash(rec)
             rows.append(rec)
 
     con.execute("BEGIN")
@@ -125,13 +203,11 @@ def load_run(con: duckdb.DuckDBPyConnection, cfg: Config, run_id: str) -> int:
         con.execute("DELETE FROM list_items WHERE run_id = ?", [run_id])
         if rows:
             df = pd.DataFrame(rows)
-            for c in LIST_ITEM_COLUMNS:
-                if c not in df.columns:
-                    df[c] = None
-            con.register("df_items", df)
-            select = ", ".join(f'CAST("{c}" AS {t}) AS "{c}"' for c, t in LIST_ITEM_COLUMNS.items())
-            con.execute(f"INSERT INTO list_items BY NAME SELECT {select} FROM df_items")
-            con.unregister("df_items")
+            versions = df.drop_duplicates("version_hash")[[c for c in VERSION_COLUMNS if c in df.columns]]
+            _insert_df(con, "item_versions", VERSION_COLUMNS, versions,
+                       where="WHERE version_hash NOT IN (SELECT version_hash FROM item_versions)")
+            _insert_df(con, "list_items", SNAPSHOT_COLUMNS,
+                       df[[c for c in SNAPSHOT_COLUMNS if c in df.columns]].copy())
 
         finished = manifest.get("finished_at")
         con.execute("DELETE FROM runs WHERE run_id = ?", [run_id])
@@ -173,14 +249,28 @@ def load_run(con: duckdb.DuckDBPyConnection, cfg: Config, run_id: str) -> int:
 
 def load_pending_runs(con: duckdb.DuckDBPyConnection, cfg: Config, force: bool = False) -> list[str]:
     """Carga las corridas crudas que todavía no están en la base."""
-    _ensure_list_items(con)
+    if _ensure_tables(con):
+        force = True
     loaded = {r[0] for r in con.execute("SELECT run_id FROM runs").fetchall()}
     done = []
     for run_id in storage.list_runs(cfg.data_dir):
-        if force or run_id not in loaded:
-            n = load_run(con, cfg, run_id)
-            log.info("Corrida %s cargada: %d avisos", run_id, n)
-            done.append(run_id)
+        if not (force or run_id not in loaded):
+            continue
+        n = load_run(con, cfg, run_id)
+        if n is None:
+            if run_id in loaded:
+                log.info("Corrida %s sin páginas de listado (crudos podados): queda como está en la base", run_id)
+            else:
+                log.warning("Corrida %s sin páginas de listado y sin datos en la base: la salto", run_id)
+            continue
+        log.info("Corrida %s cargada: %d avisos", run_id, n)
+        done.append(run_id)
+    if done:
+        # Versiones que ya ninguna corrida usa (p. ej. tras recargar con otra normalización)
+        con.execute("""
+            DELETE FROM item_versions
+            WHERE version_hash NOT IN (SELECT DISTINCT version_hash FROM list_items)
+        """)
     return done
 
 
@@ -197,12 +287,17 @@ CREATE OR REPLACE MACRO haversine_m(lat1, lon1, lat2, lon2) AS
 
 CREATE OR REPLACE VIEW listing_snapshots AS
 SELECT li.run_id, r.started_at AS seen_at, li.id, li.business_type, li.combo, li.price, li.admin_fee,
-       li.area_m2, li.list_hash
+       li.n_contacts, li.list_hash, li.version_hash
 FROM list_items li JOIN runs r USING (run_id);
 
+-- Historial completo: fila liviana de la corrida + su versión del aviso.
 CREATE OR REPLACE TEMP TABLE _snap AS
-SELECT li.*, r.started_at AS run_started_at
-FROM list_items li JOIN runs r USING (run_id);
+SELECT li.run_id, li.combo, li.partition_key, li.seen_at, li.n_contacts,
+       v.*,
+       r.started_at AS run_started_at
+FROM list_items li
+JOIN item_versions v USING (version_hash)
+JOIN runs r USING (run_id);
 
 -- Un aviso = (id, negocio). Un inmueble "venta y arriendo" queda dos veces.
 CREATE OR REPLACE TEMP TABLE _latest AS
@@ -273,14 +368,22 @@ last_complete AS (
     SELECT combo, max(started_at) AS last_complete_at
     FROM run_combos WHERE complete GROUP BY combo
 ),
+-- La primera corrida completa de cada combinación es la línea base para "nuevo".
+first_complete AS (
+    SELECT combo, min(started_at) AS first_complete_at
+    FROM run_combos WHERE complete GROUP BY combo
+),
 base AS (
     SELECT
-        l.* EXCLUDE (run_started_at, admin_fee, stratum, partition_key, seen_at),
+        -- Los JSON crudos ya están desplegados en features / pois / images (y en item_versions).
+        l.* EXCLUDE (run_started_at, admin_fee, stratum, partition_key, seen_at, version_hash,
+                     featured_json, geopoints_json, photos_json),
         coalesce(l.admin_fee, d.admin_fee_detail)       AS admin_fee,
         coalesce(l.stratum, d.stratum_detail)           AS stratum,
         h.first_seen_at, h.last_seen_at, h.n_snapshots, h.first_price, h.max_price, h.min_price,
         p.prev_price,
         (lc.last_complete_at IS NULL OR h.last_seen_at >= lc.last_complete_at) AS is_active,
+        (fc.first_complete_at IS NOT NULL AND h.first_seen_at > fc.first_complete_at) AS is_new,
         d.status       AS detail_status,
         d.fetched_at   AS detail_fetched_at,
         coalesce(d.lat, l.lat_approx) AS lat,
@@ -294,6 +397,7 @@ base AS (
     JOIN hist h USING (id, business_type)
     LEFT JOIN prev p USING (id, business_type)
     LEFT JOIN last_complete lc ON lc.combo = l.combo
+    LEFT JOIN first_complete fc ON fc.combo = l.combo
     LEFT JOIN details d ON d.id = l.id
 ),
 transporte AS (
@@ -314,7 +418,16 @@ SELECT
     (b.prev_price IS NOT NULL AND b.price < b.prev_price)                                AS price_dropped_last_run,
     (b.owner_type IN ('Inmobiliaria', 'Constructora'))                                   AS is_agency,
     (b.video IS NOT NULL)                                                                AS has_video,
-    round(t.dist_transporte_m)                                                           AS dist_transporte_m
+    round(t.dist_transporte_m)                                                           AS dist_transporte_m,
+    -- Precio o área imposibles (errores de digitación del anunciante): se marcan, no se borran.
+    CASE
+      WHEN coalesce(b.area_private_m2, b.area_m2, b.area_built_m2) NOT BETWEEN 10 AND 5000 THEN true
+      WHEN b.business_type = 'venta' THEN
+           b.price < 50000000
+        OR b.price / nullif(coalesce(b.area_private_m2, b.area_m2, b.area_built_m2), 0) NOT BETWEEN 500000 AND 60000000
+      ELSE b.price NOT BETWEEN 300000 AND 200000000
+        OR b.price / nullif(coalesce(b.area_private_m2, b.area_m2, b.area_built_m2), 0) NOT BETWEEN 3000 AND 1000000
+    END                                                                                  AS data_suspect
 FROM base b
 LEFT JOIN transporte t USING (id, business_type);
 

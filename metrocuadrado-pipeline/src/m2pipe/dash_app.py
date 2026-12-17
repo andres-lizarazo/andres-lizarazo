@@ -52,6 +52,9 @@ MONEY = dash_table.FormatTemplate.money(0)
 TABLE_MAX_ROWS = 5000  # más filas vuelven lenta la tabla en el navegador; "Descargar" trae todo
 
 
+NEW_DAYS = 7  # "Nuevo" = apareció después de la primera corrida completa, hace ≤ NEW_DAYS días
+
+
 def load_listings(db_file: Path) -> pd.DataFrame:
     if not Path(db_file).exists():
         return pd.DataFrame()
@@ -109,8 +112,10 @@ def _layout(df: pd.DataFrame) -> html.Div:
                                                           placeholder="p.ej. remodelado")),
                 _field("Otros", dcc.Checklist(
                     [{"label": "Bajó de precio", "value": "dropped"},
+                     {"label": f"Nuevo (≤{NEW_DAYS} días)", "value": "new"},
                      {"label": "Coordenada exacta", "value": "exact"},
-                     {"label": "Sin proyectos nuevos", "value": "noproj"}], [], id="f-flags", inline=True)),
+                     {"label": "Sin proyectos nuevos", "value": "noproj"},
+                     {"label": "Ocultar datos dudosos", "value": "clean"}], ["clean"], id="f-flags", inline=True)),
             ]),
             html.Section(id="kpis", className="kpis"),
             html.Section(className="charts", children=[
@@ -177,6 +182,10 @@ def filter_df(df: pd.DataFrame, f: dict) -> pd.DataFrame:
     flags = f.get("flags") or []
     if "dropped" in flags:
         m &= df["price_dropped"].fillna(False).astype(bool)
+    if "clean" in flags and "data_suspect" in df:
+        m &= ~df["data_suspect"].fillna(False).astype(bool)
+    if "new" in flags:
+        m &= df["is_new"].fillna(False).astype(bool) & (df["days_seen"] <= NEW_DAYS)
     if "exact" in flags:
         m &= df["coord_source"] == "detalle"
     if "noproj" in flags:
@@ -281,6 +290,8 @@ def create_app(db_file: Path) -> Dash:
             fmap = px.scatter_map(
                 geo, lat="lat", lon="lon", color="price_m2", range_color=(lo, hi),
                 color_continuous_scale=BLUE_RAMP, zoom=10.5, map_style=MAP_STYLE,
+                # plotly 7 ya no centra solo; la mediana ignora avisos mal ubicados
+                center={"lat": float(geo["lat"].median()), "lon": float(geo["lon"].median())},
                 hover_name="title",
                 hover_data={"price": ":,.0f", "price_m2": ":,.0f", "area_m2": True, "rooms": True,
                             "stratum": True, "neighborhood": True, "coord_source": True, "lat": False, "lon": False},

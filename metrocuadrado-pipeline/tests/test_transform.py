@@ -61,6 +61,7 @@ def test_two_runs_history_and_detail(cfg, page):
     price, price_m2, area, coord_source, lat = row
     assert price_m2 == round(price / area)
     assert coord_source == "aprox_pois" and lat is not None
+    assert con.execute("SELECT count(*) FROM listings WHERE data_suspect").fetchone()[0] == 0
     assert con.execute("SELECT count(*) FROM features").fetchone()[0] > 20
     assert con.execute("SELECT count(*) FROM pois").fetchone()[0] > 10
     assert con.execute("SELECT count(*) FROM images").fetchone()[0] > 20
@@ -143,5 +144,100 @@ def test_venta_y_arriendo_listed_in_both_combos(cfg, page):
     assert len(con.execute(detail_queue_sql(30)).fetchall()) == 1
     # features/pois/images no se duplican
     n_feat = con.execute("SELECT count(*) FROM features").fetchone()[0]
-    assert n_feat == len(json.loads(con.execute("SELECT featured_json FROM listings LIMIT 1").fetchone()[0]))
+    assert n_feat == len(json.loads(con.execute("SELECT featured_json FROM item_versions LIMIT 1").fetchone()[0]))
+    con.close()
+
+
+def test_history_versions_are_not_duplicated(cfg, page):
+    """Dos corridas idénticas: 2 snapshots por aviso pero 1 versión; un cambio de precio suma 1."""
+    t0 = datetime(2026, 12, 1, 8, 0, 0)
+    _write_run(cfg, "20261201_080000", t0, page)
+    page2 = copy.deepcopy(page)
+    for x in page2["results"]:  # n_contacts cambia seguido y no debe crear versión nueva
+        x["mnumero_contactos"] = 99
+    _write_run(cfg, "20261202_080000", t0 + timedelta(days=1), page2)
+    con = storage.connect(cfg.db_file)
+    transform(con, cfg)
+    assert con.execute("SELECT count(*) FROM list_items").fetchone()[0] == 12
+    assert con.execute("SELECT count(*) FROM item_versions").fetchone()[0] == 6
+    # list_items quedó liviana: sin texto
+    cols = {r[0] for r in con.execute("DESCRIBE list_items").fetchall()}
+    assert "description" not in cols and "version_hash" in cols
+
+    page3 = copy.deepcopy(page)
+    target = next(x for x in page3["results"] if x["midinmueble"] == "MC6775760")
+    target["mvalorventa"] = int(target["mvalorventa"] * 0.95)
+    _write_run(cfg, "20261203_080000", t0 + timedelta(days=2), page3)
+    transform(con, cfg)
+    assert con.execute("SELECT count(*) FROM item_versions").fetchone()[0] == 7
+    assert con.execute("SELECT n_snapshots FROM listings WHERE id='MC6775760'").fetchone()[0] == 3
+    # la descripción y las características siguen llegando a listings / features
+    assert con.execute("SELECT count(*) FROM listings WHERE description IS NOT NULL").fetchone()[0] == 6
+    assert con.execute("SELECT count(*) FROM features").fetchone()[0] > 20
+    # --force recarga todo sin dejar versiones huérfanas ni duplicadas
+    transform(con, cfg, force=True)
+    assert con.execute("SELECT count(*) FROM item_versions").fetchone()[0] == 7
+    assert con.execute("SELECT count(*) FROM list_items").fetchone()[0] == 18
+    con.close()
+
+
+def test_is_new_uses_first_complete_run(cfg, page):
+    """Lo de la primera corrida completa no es "nuevo", aunque antes haya una parcial."""
+    t0 = datetime.now().replace(microsecond=0) - timedelta(days=3)
+    partial = copy.deepcopy(page)
+    partial["results"] = partial["results"][:2]
+    _write_run(cfg, "20261201_080000", t0, partial, complete=False)
+    base = copy.deepcopy(page)
+    newcomer = base["results"].pop()
+    _write_run(cfg, "20261202_080000", t0 + timedelta(days=1), base)
+    _write_run(cfg, "20261203_080000", t0 + timedelta(days=2), page)
+    con = storage.connect(cfg.db_file)
+    transform(con, cfg)
+    new_ids = [r[0] for r in con.execute("SELECT id FROM listings WHERE is_new").fetchall()]
+    assert new_ids == [newcomer["midinmueble"]]
+    xlsx = export_excel(con, cfg.export_dir)
+    import openpyxl
+    wb = openpyxl.load_workbook(xlsx, read_only=True)
+    assert wb["Nuevos 7 días"].max_row == 2  # encabezado + el aviso nuevo
+    con.close()
+
+
+def test_pruned_raw_keeps_history(cfg, page):
+    """Si se podan los crudos de una corrida, --force no borra su historia."""
+    t0 = datetime(2026, 12, 1, 8, 0, 0)
+    for i in range(3):
+        _write_run(cfg, f"2026120{i + 1}_080000", t0 + timedelta(days=i), page)
+    con = storage.connect(cfg.db_file)
+    transform(con, cfg)
+    loaded = {r[0] for r in con.execute("SELECT run_id FROM runs").fetchall()}
+    pruned = storage.prune_raw(cfg.data_dir, keep=1, loaded=loaded)
+    assert pruned == ["20261201_080000", "20261202_080000"]
+    run1 = storage.run_dir(cfg.data_dir, "20261201_080000")
+    assert (run1 / "manifest.json").exists() and not (run1 / "list").exists()
+    assert storage.has_list_pages(cfg.data_dir, "20261203_080000")
+
+    res = transform(con, cfg, force=True)
+    assert res["runs_loaded"] == ["20261203_080000"]
+    assert con.execute("SELECT count(*) FROM list_items").fetchone()[0] == 18
+    assert con.execute("SELECT count(DISTINCT run_id) FROM listing_snapshots").fetchone()[0] == 3
+    assert con.execute("SELECT max(n_snapshots) FROM listings").fetchone()[0] == 3
+    # keep=None no poda nada; una corrida sin cargar nunca se poda
+    assert storage.prune_raw(cfg.data_dir, keep=None) == []
+    _write_run(cfg, "20261204_080000", t0 + timedelta(days=3), page)
+    assert storage.prune_raw(cfg.data_dir, keep=0, loaded=loaded) == ["20261203_080000"]
+    assert storage.has_list_pages(cfg.data_dir, "20261204_080000")
+    con.close()
+
+
+def test_migrates_wide_list_items(cfg, page):
+    """Una base con el list_items ancho de antes se convierte y se recarga desde los crudos."""
+    _write_run(cfg, "20261201_080000", datetime(2026, 12, 1, 8, 0, 0), page)
+    con = storage.connect(cfg.db_file)
+    con.execute("CREATE TABLE list_items (run_id VARCHAR, id VARCHAR, description VARCHAR)")
+    con.execute("INSERT INTO list_items VALUES ('20261201_080000', 'X', 'viejo')")
+    con.execute("INSERT INTO runs (run_id) VALUES ('20261201_080000')")
+    res = transform(con, cfg)
+    assert res["runs_loaded"] == ["20261201_080000"]
+    assert res["listings"] == 6
+    assert con.execute("SELECT count(*) FROM item_versions").fetchone()[0] == 6
     con.close()

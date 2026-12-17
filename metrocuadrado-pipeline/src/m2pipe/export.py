@@ -52,7 +52,10 @@ EXCEL_COLUMNS: dict[str, str] = {
     "lat": "Lat",
     "lon": "Lon",
     "title": "Título",
+    "data_suspect": "Dato dudoso",
 }
+
+EXCEL_MAX_URLS = 65_000
 
 MONEY_COLS = {"Precio", "Precio m²", "Administración", "Admin m²", "Arriendo + admin", "Precio inicial"}
 
@@ -75,16 +78,17 @@ def export_excel(con: duckdb.DuckDBPyConnection, export_dir: Path, new_days: int
     df = current_listings(con)
     export_dir.mkdir(parents=True, exist_ok=True)
     path = export_dir / f"m2_{date.today():%Y-%m-%d}.xlsx"
-    # "Nuevo" = apareció después de la primera corrida y hace ≤ new_days días.
-    first_run = df["first_seen_at"].min() if len(df) else None
-    is_new = (df["first_seen_at"] > first_run) & (df["days_seen"] <= new_days) if len(df) else df.index == -1
+    # "Nuevo" = apareció después de la primera corrida completa de su combinación
+    # (columna is_new) y hace ≤ new_days días.
+    is_new = df["is_new"].fillna(False).astype(bool) & (df["days_seen"] <= new_days)
     sheets = {
         "Venta": df[df["business_type"] == "venta"],
         "Arriendo": df[df["business_type"] == "arriendo"],
         "Bajadas de precio": df[df["price_dropped"].fillna(False).astype(bool)].sort_values("price_change_pct"),
         f"Nuevos {new_days} días": df[is_new],
     }
-    with pd.ExcelWriter(path, engine="xlsxwriter") as xw:
+    # strings_to_urls=False: los links se escriben a mano abajo (Excel admite máx. 65.530 por hoja)
+    with pd.ExcelWriter(path, engine="xlsxwriter", engine_kwargs={"options": {"strings_to_urls": False}}) as xw:
         wb = xw.book
         money = wb.add_format({"num_format": "$ #,##0"})
         link_fmt = wb.add_format({"font_color": "blue", "underline": 1})
@@ -101,6 +105,8 @@ def export_excel(con: duckdb.DuckDBPyConnection, export_dir: Path, new_days: int
             if "Link" in out.columns:
                 j = out.columns.get_loc("Link")
                 for i, url in enumerate(out["Link"], start=1):
+                    if i > EXCEL_MAX_URLS:  # el resto queda como texto
+                        break
                     if isinstance(url, str) and url:
                         ws.write_url(i, j, url, link_fmt, string="ver aviso")
         # Hoja de ayuda con el diccionario de columnas
