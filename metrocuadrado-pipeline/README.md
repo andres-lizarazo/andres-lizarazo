@@ -80,8 +80,8 @@ m2 run --only casa:arriendo --max-pages 3 --max-details 20
 
 | Etapa | Primera vez | Corridas siguientes |
 |---|---|---|
-| Listado de Bogotá (apto y casa, venta y arriendo; ~54k avisos, ~1.100 páginas) | ~30 min | ~30 min |
-| Detalle | ~54k avisos ≈ 15–20 h → repártelo en varias noches con el tope `max_per_run` | solo nuevos o modificados (cientos) |
+| Listado de Bogotá (apto y casa, venta y arriendo; ~54k avisos, ~1.100 páginas) | ~35 min | ~35 min |
+| Detalle (~1,5 s por aviso) | ~54k avisos ≈ 20 h → repártelo en varias noches con el tope `max_per_run` | solo nuevos o modificados (cientos) |
 
 El detalle es **reanudable**: cada aviso se guarda al bajarlo, así que si cortas el proceso
 la siguiente corrida sigue donde quedó. Mientras un aviso no tenga detalle, su ubicación

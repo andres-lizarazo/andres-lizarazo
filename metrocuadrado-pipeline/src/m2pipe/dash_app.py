@@ -49,13 +49,18 @@ TABLE_COLS = {
 }
 
 MONEY = dash_table.FormatTemplate.money(0)
+TABLE_MAX_ROWS = 5000  # más filas vuelven lenta la tabla en el navegador; "Descargar" trae todo
 
 
 def load_listings(db_file: Path) -> pd.DataFrame:
     if not Path(db_file).exists():
         return pd.DataFrame()
-    with duckdb.connect(str(db_file), read_only=True) as con:
-        df = con.execute("SELECT * FROM listings WHERE is_active").df()
+    try:
+        with duckdb.connect(str(db_file), read_only=True) as con:
+            df = con.execute("SELECT * FROM listings WHERE is_active").df()
+    except duckdb.Error as exc:  # base bloqueada por m2 run, o sin tabla listings todavía
+        print(f"No pude leer {db_file}: {exc}")
+        return pd.DataFrame()
     df["link"] = "[" + df["id"].astype(str) + "](" + df["url"].astype(str) + ")"
     df["description_lc"] = df["description"].fillna("").str.lower()
     return df
@@ -117,6 +122,7 @@ def _layout(df: pd.DataFrame) -> html.Div:
             ]),
             html.Div(className="table-head", children=[
                 html.H2("Avisos filtrados"),
+                html.Span(id="table-note", className="muted"),
                 html.Button("Descargar CSV", id="dl-csv-btn"),
                 html.Button("Descargar Excel", id="dl-xlsx-btn"),
                 dcc.Download(id="download"),
@@ -244,13 +250,17 @@ def create_app(db_file: Path) -> Dash:
     @app.callback(
         Output("kpis", "children"), Output("map", "figure"), Output("hist", "figure"),
         Output("by-zone", "figure"), Output("table", "data"), Output("data-info", "children"),
+        Output("table-note", "children"),
         *filter_inputs,
     )
     def update(*values):
         if callback_context.triggered_id == "reload":
             state["df"] = load_listings(db_file)
-        df = current(values[:-1])
         full = state["df"]
+        if full.empty:
+            msg = "Base vacía o bloqueada: corre 'm2 run' (y cierra otros procesos que la usen)."
+            return [], _empty("Mapa"), _empty("Distribución"), _empty("Por zona"), [], msg, ""
+        df = current(values[:-1])
         info = (f"{len(full):,} avisos activos en la base · actualizado "
                 f"{full['last_seen_at'].max():%Y-%m-%d %H:%M}" if not full.empty else "Base vacía: corre 'm2 run'")
         is_rent = values[0] == "arriendo"
@@ -305,8 +315,10 @@ def create_app(db_file: Path) -> Dash:
             fzone.update_layout(xaxis_title="Precio m² mediano", yaxis_title=None)
             fzone = _style(fzone, "Precio m² mediano por zona (≥5 avisos)")
 
-        table = df.sort_values("price_m2")[list(TABLE_COLS)].to_dict("records")
-        return kpis, fmap, fhist, fzone, table, info
+        table = df.sort_values("price_m2").head(TABLE_MAX_ROWS)[list(TABLE_COLS)].to_dict("records")
+        note = (f"mostrando los {TABLE_MAX_ROWS:,} de menor precio m² de {len(df):,}; "
+                "afina los filtros o usa Descargar" if len(df) > TABLE_MAX_ROWS else f"{len(df):,} avisos")
+        return kpis, fmap, fhist, fzone, table, info, note
 
     @app.callback(
         Output("download", "data"),
