@@ -23,7 +23,35 @@ Cómo funciona el sitio por dentro (API, campos, trampas): [docs/como-funciona-m
 
 ## Instalación
 
-Requiere Python 3.11 o superior.
+Requiere **Python 3.11 o superior**.
+
+### macOS (recomendado: uv)
+
+El `python3` que trae macOS es la versión 3.9, que no sirve. Lo más fácil es usar
+[uv](https://docs.astral.sh/uv/): baja su propio Python sin tocar el del sistema y no
+necesita Homebrew ni permisos de administrador.
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+```bash
+cd metrocuadrado-pipeline
+```
+
+```bash
+~/.local/bin/uv venv --python 3.12
+```
+
+```bash
+source .venv/bin/activate
+```
+
+```bash
+~/.local/bin/uv pip install -e ".[all]"   # pipeline + app Dash + notebooks + tests
+```
+
+### Linux o Windows (con Python 3.11+ ya instalado)
 
 ```bash
 cd metrocuadrado-pipeline
@@ -38,10 +66,17 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 ```
 
 ```bash
+pip install --upgrade pip
+```
+
+```bash
 pip install -e ".[all]"           # pipeline + app Dash + notebooks + tests
 ```
 
 Si solo quieres el pipeline sin la app ni los notebooks: `pip install -e .`
+
+Cada vez que abras una terminal nueva, activa el entorno (`source .venv/bin/activate`)
+antes de usar `m2`.
 
 ## Uso rápido
 
@@ -222,6 +257,8 @@ y un servidor falso, así que no tocan la red.
 | `Detenido: N respuestas 403 seguidas` | Protección anti-bots | Espera unas horas, baja `requests_per_second` a 0.5 y reanuda con `m2 list --resume <run_id>` |
 | Cobertura < 98% en `m2 stats` | Cambió la API o hubo cortes | Revisa el log; `m2 list --resume <run_id>` |
 | `parse_error` en detalles | Cambió el HTML del detalle | Revisa `data/raw/<run>/detail_errors/*.html.gz` y la sección 3 de `docs/` |
+| `File "setup.py" or "setup.cfg" not found` al instalar | pip viejo (21.x) y casi siempre el Python 3.9 de macOS | Instala con uv como dice la sección Instalación (macOS) |
+| `command not found: m2` | El entorno no está activado | `source .venv/bin/activate` en la carpeta del proyecto |
 | `IO Error: Could not set lock` | La app o el notebook tienen la base abierta | Ciérralos y vuelve a correr |
 | `totalHits` en 0 | La API cambió de parámetros | Sigue la sección 5 de `docs/` para re-descubrirla |
 
